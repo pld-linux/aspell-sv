@@ -3,15 +3,17 @@ Summary(pl.UTF-8):	Słownik szwedzki dla aspella
 Name:		aspell-sv
 Version:	0.51
 %define	subv	0
-Release:	3
+Release:	4
 Epoch:		1
 License:	GPL
 Group:		Applications/Text
-Source0:	http://ftp.gnu.org/gnu/aspell/dict/sv/%{name}-%{version}-%{subv}.tar.bz2
+Source0:	https://ftp.gnu.org/gnu/aspell/dict/sv/%{name}-%{version}-%{subv}.tar.bz2
 # Source0-md5:	d180c781f8986ea0f65b6b18f02a494e
 URL:		http://aspell.sourceforge.net/
-BuildRequires:	aspell >= 2:0.50.0
-Requires:	aspell >= 2:0.50.0
+# first release with dictionary hashes independent of size_t
+BuildRequires:	aspell >= 3:0.60.8.3-2
+BuildRequires:	which
+Requires:	aspell >= 3:0.60.8.3-2
 BuildArch:	noarch
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
